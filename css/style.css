@@ -6,17 +6,21 @@
 }
 
 :root {
-  --header-height: 64px;
+  --header-height: 72px;
+  color-scheme: light;
 }
 
 html {
   scroll-padding-top: var(--header-height);
+  scroll-behavior: smooth;
 }
 
 body {
   min-height: 100vh;
-  background: #f4f6f8;
-  color: #111;
+  background:
+    linear-gradient(rgba(250, 247, 241, 0.58), rgba(250, 247, 241, 0.58)),
+    url("../images/sewing.png") center / cover fixed no-repeat;
+  color: #231d18;
 }
 
 header {
@@ -25,15 +29,14 @@ header {
   z-index: 20;
   width: 100%;
   height: var(--header-height);
-  background: #fff;
-  border-bottom: 1px solid #e5e7eb;
+  background: transparent;
 }
 
 .navbar {
   height: 100%;
-  max-width: 900px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 16px 20px;
+  padding: 16px 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -41,7 +44,8 @@ header {
 }
 
 .navbar h1 {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
 }
 
 .navbar a {
@@ -51,8 +55,18 @@ header {
 
 #nav_links {
   display: flex;
-  gap: 20px;
+  gap: 28px;
   list-style: none;
+}
+
+#nav_links a,
+.navbar h1 a {
+  transition: opacity 180ms ease;
+}
+
+#nav_links a:hover,
+.navbar h1 a:hover {
+  opacity: 0.68;
 }
 
 main {
@@ -60,33 +74,101 @@ main {
 }
 
 section {
-  min-height: calc(100vh - var(--header-height));
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 32px max(20px, calc((100% - 860px) / 2));
+  padding: 64px max(24px, calc((100% - 1180px) / 2));
 }
 
 section h2 {
   margin-bottom: 16px;
 }
 
+#welcome {
+  min-height: calc(100vh - var(--header-height));
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12vh;
+  padding-bottom: 7vh;
+  text-align: center;
+}
+
+.welcome-copy {
+  max-width: 760px;
+  margin: auto;
+}
+
+.welcome-copy h2 {
+  margin-bottom: 20px;
+  font-size: clamp(2.4rem, 6vw, 4.8rem);
+  line-height: 1.08;
+}
+
+.welcome-copy p {
+  max-width: 680px;
+  margin: 0 auto;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.7;
+}
+
+.hero-button {
+  display: inline-block;
+  margin: 36px auto 0;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: rgba(35, 29, 24, 0.9);
+  color: #fff;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.hero-button:hover {
+  transform: translateY(-3px);
+  background: #231d18;
+}
+
+#about {
+  min-height: 38vh;
+  text-align: center;
+}
+
+.about-copy {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.about-copy h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.story {
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
 #gallery {
   width: 100%;
+  min-height: 76vh;
 }
 
 .carousel-wrapper {
   position: relative;
   width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
 }
 
 .carousel {
   display: flex;
-  gap: 16px;
+  gap: 28px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
+  padding: 24px 12px 36px;
 }
 
 .carousel::-webkit-scrollbar {
@@ -94,56 +176,53 @@ section h2 {
 }
 
 .card {
-  flex: 0 0 calc(33.333% - 11px);
+  flex: 0 0 calc(45% - 16px);
   scroll-snap-align: start;
-  background: #fff;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  background: transparent;
+  transition: transform 240ms ease;
+  will-change: transform;
+}
+
+.card:hover {
+  transform: translateY(-12px);
 }
 
 .card img {
   width: 100%;
-  height: 180px;
-  object-fit: cover;
+  height: clamp(280px, 42vw, 480px);
+  object-fit: contain;
   display: block;
-}
-
-.card-content {
-  padding: 16px 20px 20px;
-}
-
-.card-content h3 {
-  margin-bottom: 6px;
-  font-size: 1.1rem;
-}
-
-.card-content p {
-  font-size: 0.9rem;
-  color: #555;
-  line-height: 1.4;
 }
 
 .nav-btn {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   border: none;
   border-radius: 50%;
-  background: #111;
+  background: rgba(35, 29, 24, 0.9);
   color: #fff;
   cursor: pointer;
   z-index: 10;
+  transition: background-color 180ms ease;
+}
+
+.nav-btn:hover {
+  background: #231d18;
 }
 
 .prev {
-  left: -20px;
+  left: -12px;
 }
 
 .next {
-  right: -20px;
+  right: -12px;
+}
+
+#contact {
+  min-height: 70vh;
 }
 
 #contact-form {
@@ -156,9 +235,11 @@ section h2 {
 #contact-form textarea {
   width: 100%;
   margin-bottom: 8px;
-  padding: 10px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
+  padding: 12px;
+  border: none;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.62);
+  color: inherit;
   font: inherit;
 }
 
@@ -169,10 +250,10 @@ section h2 {
 
 #contact-form button {
   justify-self: start;
-  padding: 10px 18px;
+  padding: 11px 20px;
   border: none;
-  border-radius: 6px;
-  background: #111;
+  border-radius: 999px;
+  background: rgba(35, 29, 24, 0.9);
   color: #fff;
   cursor: pointer;
 }
@@ -180,40 +261,67 @@ section h2 {
 footer {
   padding: 16px 20px;
   text-align: center;
-  background: #fff;
-  border-top: 1px solid #e5e7eb;
+  background: transparent;
 }
 
 @media (max-width: 768px) {
   :root {
-    --header-height: 100px;
+    --header-height: 88px;
   }
 
   .card {
-    flex: 0 0 calc(50% - 8px);
+    flex: 0 0 72%;
   }
 
   .navbar {
-    flex-direction: column;
-    align-items: flex-start;
+    padding: 12px 20px;
   }
 
   .prev {
-    left: 8px;
+    left: 0;
   }
 
   .next {
-    right: 8px;
+    right: 0;
+  }
+
+  #gallery {
+    min-height: 60vh;
   }
 }
 
 @media (max-width: 500px) {
   .card {
-    flex: 0 0 100%;
+    flex: 0 0 88%;
+  }
+
+  .card img {
+    height: 340px;
   }
 
   #nav_links {
-    width: 100%;
-    justify-content: space-between;
+    gap: 16px;
+    font-size: 0.92rem;
+  }
+
+  .navbar h1 {
+    font-size: 1rem;
+  }
+
+  section {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }
