@@ -2,6 +2,24 @@ const carousel = document.querySelector("#carousel");
 const previousButton = document.querySelector("#prevBtn");
 const nextButton = document.querySelector("#nextBtn");
 const contactForm = document.querySelector("#contact-form");
+const galleryStatus = document.querySelector("#gallery-status");
+
+if (carousel && galleryStatus) {
+  const loadGalleryImages = async () => {
+    const images = Array.from(carousel.querySelectorAll("img"));
+    await Promise.all(images.map(async (image) => {
+      try {
+        await image.decode();
+      } catch {
+        // Keep the gallery usable if an image cannot be loaded or decoded.
+      }
+    }));
+
+    galleryStatus.hidden = true;
+  };
+
+  loadGalleryImages();
+}
 
 if (carousel && previousButton && nextButton) {
   const getScrollDistance = () => {

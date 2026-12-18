@@ -178,6 +178,15 @@ section h2 {
   margin: 0 auto;
 }
 
+#gallery-status {
+  padding: 12px 0;
+  text-align: center;
+}
+
+#gallery-status[hidden] {
+  display: none;
+}
+
 .carousel {
   display: flex;
   gap: 0;
@@ -377,24 +386,25 @@ footer {
   }
 
   .navbar {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 4px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     padding: 6px 16px;
   }
 
   .brand a {
-    gap: 8px;
+    gap: 6px;
   }
 
   .brand-logo {
-    width: 48px;
+    width: 40px;
     height: 32px;
   }
 
   .navbar h1 {
-    font-size: 0.95rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
   }
 
   .card {
@@ -402,8 +412,8 @@ footer {
   }
 
   #nav_links {
-    gap: 18px;
-    font-size: 0.85rem;
+    gap: 8px;
+    font-size: 0.68rem;
   }
 
   section {
